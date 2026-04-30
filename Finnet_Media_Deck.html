@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1456, initial-scale=1">
+<title>Finnet Media — Social, Creative, Production Brand Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&family=Archivo+Black&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0d0d;
+  --surface: #151515;
+  --green: #2EE89A;
+  --green-dark: #1BB876;
+  --orange: #FF6B35;
+  --red: #E83030;
+  --purple: #A855F7;
+  --blue: #3B82F6;
+  --pink: #EC4899;
+  --cyan: #06B6D4;
+  --yellow: #FACC15;
+  --white: #FFFFFF;
+  --gray: #888888;
+  --text: #F0F0F0;
+  --text-muted: #AAAAAA;
+  --slide-w: 1456px;
+  --slide-h: 816px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #000;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 40px 20px;
+}
+
+.slide {
+  width: var(--slide-w);
+  height: var(--slide-h);
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 1px solid #222;
+}
+
+/* Grid background */
+.slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Warped grid effect */
+.slide.warped::before {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  filter: url(#warp);
+}
+
+.slide > * { position: relative; z-index: 1; }
+
+/* Finnet logo badge */
+.logo-badge {
+  position: absolute;
+  top: 28px;
+  right: 32px;
+  background: var(--green);
+  color: #000;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 13px;
+  line-height: 1;
+  padding: 6px 10px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+  z-index: 10;
+}
+.logo-badge span { display: block; }
+
+/* Typography */
+.headline {
+  font-family: 'Bebas Neue', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.sub-headline {
+  font-family: 'Archivo Black', sans-serif;
+  text-transform: uppercase;
+}
+
+h1.slide-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 64px;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  line-height: 1.05;
+}
+
+h2.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 52px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  line-height: 1.1;
+}
+
+.body-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.green { color: var(--green); }
+.orange { color: var(--orange); }
+.red { color: var(--red); }
+.purple { color: var(--purple); }
+.blue { color: var(--blue); }
+.pink { color: var(--pink); }
+.cyan { color: var(--cyan); }
+.yellow { color: var(--yellow); }
+.white { color: var(--white); }
+.muted { color: var(--text-muted); }
+
+/* Slide number */
+.slide-num {
+  position: absolute;
+  bottom: 16px;
+  right: 24px;
+  font-size: 12px;
+  color: #444;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* ============================================ */
+/* SLIDE 1: Cover */
+/* ============================================ */
+.slide-cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.slide-cover .ig-header {
+  position: absolute;
+  top: 28px;
+  left: 32px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.slide-cover .ig-avatar {
+  width: 48px;
+  height: 48px;
+  background: var(--green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 8px;
+  color: #000;
+  line-height: 1;
+}
+
+.slide-cover .ig-info {
+  text-align: left;
+}
+.slide-cover .ig-info .name {
+  font-weight: 700;
+  font-size: 16px;
+}
+.slide-cover .ig-info .sub {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.slide-cover .follow-btn {
+  position: absolute;
+  top: 34px;
+  right: 32px;
+  color: var(--orange);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+
+.cover-logo {
+  background: var(--green);
+  color: #000;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 42px;
+  line-height: 1;
+  padding: 14px 28px;
+  border-radius: 8px;
+  margin-bottom: 40px;
+}
+.cover-logo span { display: block; }
+
+.cover-title {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 48px;
+  text-transform: uppercase;
+  line-height: 1.15;
+  letter-spacing: 2px;
+}
+
+.cover-bottom {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.cover-icons {
+  display: flex;
+  gap: 48px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.cover-icons span { display: flex; align-items: center; gap: 8px; }
+
+.cover-caption {
+  font-size: 16px;
+  color: var(--text-muted);
+}
+
+/* ============================================ */
+/* SLIDE 2: Table of Contents */
+/* ============================================ */
+.slide-toc {
+  padding: 80px 80px;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  margin-top: 60px;
+}
+
+.toc-item {
+  text-align: center;
+}
+
+.toc-icon {
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 24px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+}
+
+.toc-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 18px;
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  line-height: 1.4;
+}
+
+/* ============================================ */
+/* SLIDE 3: New Reality */
+/* ============================================ */
+.slide-reality {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px;
+}
+
+.reality-statements {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reality-statements p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 26px;
+  font-style: italic;
+  color: var(--green);
+  font-weight: 500;
+}
+
+/* ============================================ */
+/* SLIDE 4: Where Finnet Comes In */
+/* ============================================ */
+.slide-about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 80px;
+  gap: 60px;
+  align-items: center;
+}
+
+.about-text .body-text { margin-bottom: 24px; }
+.about-text .body-text .highlight { color: var(--green); }
+
+.about-photo {
+  background: #1a1a1a;
+  border-radius: 12px;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #333;
+  transform: rotate(1deg);
+  position: relative;
+}
+
+.about-photo::after {
+  content: 'ENABLING BRANDS, EMPOWERING CREATORS!';
+  position: absolute;
+  bottom: -20px;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 22px;
+  background: var(--orange);
+  color: #000;
+  padding: 8px 20px;
+  border-radius: 4px;
+}
+
+.about-photo .placeholder {
+  color: #444;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ============================================ */
+/* SLIDE 5: How Do We Stack Up */
+/* ============================================ */
+.slide-stack {
+  padding: 80px;
+}
+
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  margin-top: 48px;
+}
+
+.stack-item .num {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 40px;
+  color: var(--green);
+  margin-bottom: 16px;
+}
+
+.stack-item .icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.stack-item .body-text { font-size: 16px; line-height: 1.6; }
+.stack-item .body-text .highlight { color: var(--green); }
+
+/* ============================================ */
+/* SLIDE 6: Brand Solutions */
+/* ============================================ */
+.slide-solutions {
+  padding: 60px 80px;
+}
+
+.solutions-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 32px 24px;
+  margin-top: 40px;
+}
+
+.solution-item {
+  text-align: center;
+}
+
+.solution-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.solution-icon.c-pink { background: var(--pink); }
+.solution-icon.c-orange { background: var(--orange); }
+.solution-icon.c-blue { background: var(--blue); }
+.solution-icon.c-green { background: var(--green); }
+.solution-icon.c-purple { background: var(--purple); }
+.solution-icon.c-cyan { background: var(--cyan); }
+
+.solution-label {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* ============================================ */
+/* SLIDE 7: IP Productions */
+/* ============================================ */
+.slide-ip {
+  padding: 80px;
+}
+
+.ip-list {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.ip-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.ip-dot {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.ip-text .label { color: var(--green); font-weight: 700; font-size: 17px; }
+.ip-text .desc { color: var(--text); font-size: 16px; margin-top: 4px; }
+
+/* ============================================ */
+/* SLIDE 8: Key Partners */
+/* ============================================ */
+.slide-partners {
+  padding: 60px 80px;
+}
+
+.partners-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 40px 32px;
+  margin-top: 48px;
+  align-items: center;
+}
+
+.partner-logo {
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 18px;
+  color: var(--text-muted);
+  padding: 12px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.partner-logo.kotak { color: #E84B37; }
+.partner-logo.hdfc { color: #4A90D9; }
+.partner-logo.plum { background: #5B2D8E; color: #fff; }
+.partner-logo.qode { color: #fff; font-family: 'DM Sans', sans-serif; font-style: italic; }
+.partner-logo.fyers { color: var(--green); }
+.partner-logo.icici { color: #F58220; }
+.partner-logo.varahe { color: var(--cyan); }
+.partner-logo.tata { color: var(--yellow); }
+.partner-logo.cleartax { color: #fff; }
+.partner-logo.upgrad { color: #fff; }
+.partner-logo.bbk { color: var(--orange); }
+.partner-logo.kkc { color: var(--orange); }
+.partner-logo.jupiter { color: #FF6B6B; }
+.partner-logo.niyo { color: var(--green); }
+.partner-logo.blank {
+  border: 2px dashed #444;
+  background: transparent;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-style: italic;
+  color: #666;
+}
+
+/* ============================================ */
+/* Section Dividers */
+/* ============================================ */
+.slide-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.divider-title {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 72px;
+  text-transform: uppercase;
+  line-height: 1.1;
+  letter-spacing: 3px;
+}
+
+.divider-title .accent { color: var(--green); }
+.divider-title .multi span:nth-child(1) { color: var(--red); }
+.divider-title .multi span:nth-child(2) { color: var(--orange); }
+.divider-title .multi span:nth-child(3) { color: var(--yellow); }
+.divider-title .multi span:nth-child(4) { color: var(--purple); }
+.divider-title .multi span:nth-child(5) { color: var(--green); }
+
+/* Decorative cross */
+.deco-cross {
+  position: absolute;
+  bottom: 80px;
+  right: 120px;
+  width: 60px;
+  height: 60px;
+  border: 3px solid var(--green);
+  transform: rotate(15deg);
+  border-radius: 8px;
+}
+.deco-cross::after {
+  content: '+';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  color: var(--white);
+}
+
+/* Decorative circle */
+.deco-circle {
+  position: absolute;
+  top: 50%;
+  left: 80px;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--white);
+  border-radius: 50%;
+  border-left-color: var(--green);
+}
+
+/* ============================================ */
+/* Case Study Slides */
+/* ============================================ */
+.slide-case {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 60px 80px;
+  gap: 60px;
+  align-items: start;
+}
+
+.case-content h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 56px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  line-height: 1.05;
+  margin-bottom: 28px;
+}
+
+.case-content .body-text {
+  font-size: 16px;
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+
+.case-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.case-mockup {
+  background: #1a1a1a;
+  border-radius: 12px;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #333;
+  color: #444;
+  font-size: 14px;
+  text-align: center;
+  padding: 20px;
+}
+
+/* Stats row */
+.stats-row {
+  display: flex;
+  gap: 32px;
+  margin-top: 24px;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat .value {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 28px;
+  color: var(--green);
+}
+
+.stat .label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* What worked list */
+.what-worked {
+  margin-top: 20px;
+}
+.what-worked h4 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.what-worked li {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-left: 20px;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+}
+
+/* ============================================ */
+/* Content Format Grid */
+/* ============================================ */
+.format-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.format-item {
+  text-align: center;
+}
+
+.format-phone {
+  width: 100%;
+  aspect-ratio: 9/16;
+  max-height: 220px;
+  background: #1a1a1a;
+  border-radius: 16px;
+  border: 2px solid #333;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+  font-size: 11px;
+  padding: 8px;
+}
+
+.format-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ============================================ */
+/* Campaign Impact */
+/* ============================================ */
+.slide-impact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 80px;
+  gap: 60px;
+  align-items: center;
+}
+
+.impact-visual {
+  display: flex;
+  gap: 16px;
+}
+
+.impact-phone {
+  width: 180px;
+  height: 360px;
+  background: #1a1a1a;
+  border-radius: 20px;
+  border: 2px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+  font-size: 12px;
+}
+
+.impact-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.impact-stat .value {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 52px;
+}
+
+.impact-stat .desc {
+  font-size: 16px;
+  margin-top: 4px;
+}
+
+/* ============================================ */
+/* How We Smashed It */
+/* ============================================ */
+.numbered-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.numbered-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.numbered-item .num {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 28px;
+  color: var(--red);
+  flex-shrink: 0;
+  width: 48px;
+}
+
+.numbered-item .text {
+  font-size: 17px;
+  line-height: 1.5;
+  padding-top: 4px;
+}
+
+/* ============================================ */
+/* Process Slide */
+/* ============================================ */
+.slide-process {
+  padding: 60px 80px;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.process-step {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--green);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.process-step .step-num {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 14px;
+  color: var(--green);
+  margin-bottom: 8px;
+}
+
+.process-step h4 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.process-step p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.process-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+
+/* ============================================ */
+/* Team Structure */
+/* ============================================ */
+.slide-team {
+  padding: 60px 80px;
+}
+
+.team-org {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin-top: 48px;
+  flex-wrap: wrap;
+}
+
+.team-box {
+  padding: 20px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.4;
+  max-width: 220px;
+}
+
+.team-box.brand {
+  background: #0D3D2E;
+  border: 1px solid var(--green);
+}
+
+.team-box.internal {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid #444;
+}
+
+/* ============================================ */
+/* Summary / Impact Slide */
+/* ============================================ */
+.slide-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 80px;
+  gap: 60px;
+  align-items: center;
+}
+
+.summary-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-top: 32px;
+}
+
+.summary-stat {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: rgba(255,255,255,0.04);
+  padding: 20px 28px;
+  border-radius: 12px;
+}
+
+.summary-stat .value {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 36px;
+  color: var(--green);
+  min-width: 100px;
+}
+
+.summary-stat .label {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ============================================ */
+/* CTA / Closing Slide */
+/* ============================================ */
+.slide-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 20px;
+}
+
+.cta-logo {
+  background: var(--green);
+  color: #000;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 52px;
+  line-height: 1;
+  padding: 18px 36px;
+  border-radius: 10px;
+}
+.cta-logo span { display: block; }
+
+.cta-tagline {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+}
+
+.cta-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 72px;
+  color: var(--green);
+  letter-spacing: 4px;
+  margin-top: 20px;
+}
+
+.cta-contact {
+  font-size: 16px;
+  color: var(--text-muted);
+  margin-top: 20px;
+  line-height: 1.8;
+}
+
+/* ============================================ */
+/* Creators Slide */
+/* ============================================ */
+.slide-creators {
+  padding: 80px;
+}
+
+.creators-visual {
+  display: flex;
+  gap: 16px;
+  margin-top: 40px;
+  justify-content: center;
+}
+
+.creator-headshot {
+  width: 110px;
+  height: 130px;
+  background: #222;
+  border-radius: 12px;
+  border: 2px solid #444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+  font-size: 10px;
+}
+
+.creator-callout {
+  position: absolute;
+  bottom: 60px;
+  right: 80px;
+  background: var(--green);
+  color: #000;
+  padding: 16px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  max-width: 420px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+/* ============================================ */
+/* Content Showcase (phone mockups) */
+/* ============================================ */
+.phone-row {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.phone-mock {
+  width: 160px;
+  height: 280px;
+  background: #1a1a1a;
+  border-radius: 20px;
+  border: 2px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+  font-size: 11px;
+  text-align: center;
+  padding: 12px;
+  position: relative;
+}
+
+.phone-mock .phone-label {
+  position: absolute;
+  bottom: -24px;
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.phone-stats {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: var(--yellow);
+  color: #000;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 8px;
+  line-height: 1.3;
+}
+
+/* Carousel mockups */
+.carousel-row {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.carousel-card {
+  width: 200px;
+  height: 200px;
+  background: linear-gradient(135deg, #1a3a2a 0%, #0d1f17 100%);
+  border-radius: 12px;
+  border: 1px solid #2a4a3a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* YouTube mockups */
+.yt-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.yt-thumb {
+  background: #1a1a1a;
+  border-radius: 12px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #333;
+  color: #555;
+  font-size: 13px;
+  text-align: center;
+  padding: 16px;
+  position: relative;
+}
+
+.yt-play {
+  width: 48px;
+  height: 48px;
+  background: red;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 20px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.8;
+}
+
+/* Analytics mockup */
+.analytics-box {
+  background: #fff;
+  color: #000;
+  border-radius: 12px;
+  padding: 24px;
+  font-size: 14px;
+}
+
+.analytics-box .big-number {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.analytics-row {
+  display: flex;
+  gap: 24px;
+  margin-top: 12px;
+}
+
+.analytics-metric {
+  text-align: center;
+}
+.analytics-metric .val { font-weight: 700; font-size: 18px; }
+.analytics-metric .lbl { font-size: 11px; color: #666; margin-top: 2px; }
+
+/* ============================================ */
+/* Utility */
+/* ============================================ */
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.text-center { text-align: center; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+.mt-32 { margin-top: 32px; }
+.mt-48 { margin-top: 48px; }
+.mb-16 { margin-bottom: 16px; }
+.mb-24 { margin-bottom: 24px; }
+.gap-16 { gap: 16px; }
+
+/* Print-friendly for export */
+@media print {
+  body { padding: 0; gap: 0; }
+  .slide { page-break-after: always; border: none; border-radius: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- SVG Filter for warped grid (optional) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="warp">
+      <feTurbulence type="turbulence" baseFrequency="0.01" numOctaves="2" result="turbulence"/>
+      <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- ==================== SLIDE 1: COVER ==================== -->
+<div class="slide slide-cover warped">
+  <div class="ig-header">
+    <div class="ig-avatar"><span>FINNET<br>MEDIA</span></div>
+    <div class="ig-info">
+      <div class="name">finnetmedia</div>
+      <div class="sub">Suggested for Your Business</div>
+    </div>
+  </div>
+  <div class="follow-btn">Following ···</div>
+
+  <div class="cover-logo"><span>FINNET</span><span>MEDIA</span></div>
+  <div class="cover-title">
+    INTRODUCING OUR<br>
+    <span class="green">SOCIAL, CREATIVE, PRODUCTION</span><br>
+    <span class="orange">BRAND SOLUTIONS WORK</span>
+  </div>
+
+  <div class="cover-bottom">
+    <div class="cover-icons">
+      <span>♡ Work you'll Like</span>
+      <span>💬 Content that gets 'em talking!</span>
+      <span>✈ Strategies that break the internet</span>
+    </div>
+    <div class="cover-caption"><strong>finnetmedia</strong> Let us take you (and your brand) on a journey of unlimited growth ✈️</div>
+  </div>
+  <div class="slide-num">01 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 2: TABLE OF CONTENTS ==================== -->
+<div class="slide warped" style="padding: 80px;">
+  <div class="logo-badge"><span>FINNET</span><span>MEDIA</span></div>
+  <h2 class="section-title white">WHAT TO EXPECT AHEAD...</h2>
+  <div class="toc-grid">
+    <div class="toc-item">
+      <div class="toc-icon">👁️</div>
+      <div class="toc-label">Our Vision<br>(What's our big Why?)</div>
+    </div>
+    <div class="toc-item">
+      <div class="toc-icon">📸</div>
+      <div class="toc-label">Social Media<br>Management<br>(Content) Work</div>
+    </div>
+    <div class="toc-item">
+      <div class="toc-icon">⭐</div>
+      <div class="toc-label">IPs, Influencer &<br>Creative Campaigns<br>Case Studies</div>
+    </div>
+    <div class="toc-item">
+      <div class="toc-icon">🤝</div>
+      <div class="toc-label">Processes, Team<br>Structures &<br>Contact Details</div>
+    </div>
+  </div>
+  <div class="slide-num">02 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 3: NEW REALITY ==================== -->
+<div class="slide slide-reality warped">
+  <div class="logo-badge"><span>FINNET</span><span>MEDIA</span></div>
+  <h1 class="slide-title white">THE NEW REALITY FOR BRANDS</h1>
+  <div class="reality-statements">
+    <p>Distribution is the new currency.</p>
+    <p>Community-building is the new branding.</p>
+    <p>Great content remains king.</p>
+  </div>
+  <div class="slide-num">03 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 4: WHERE FINNET COMES IN ==================== -->
+<div class="slide slide-about warped">
+  <div class="logo-badge"><span>FINNET</span><span>MEDIA</span></div>
+  <div class="about-text">
+    <h2 class="section-title white" style="font-size:48px;">WHERE DOES FINNET COME IN?</h2>
+    <p class="body-text mt-24">FINNET is your creative strategy & execution partner - <span class="highlight">we specialise in building clear positioning & communities around your brand through infotaining, consistently produced content.</span></p>
+    <p class="body-text">We enable your brand to capture precious real estate on socials & digital spaces through thumb-stopping content (both fun & serious) & <strong>creative campaigns!</strong></p>
+    <p class="body-text">Whether you're a growing D2C or an established MNC, we've got your back!</p>
+  </div>
+  <div class="about-photo">
+    <div class="placeholder">[ Team Photo Placeholder ]</div>
+  </div>
+  <div class="slide-num">04 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 5: HOW DO WE STACK UP ==================== -->
+<div class="slide slide-stack warped">
+  <div class="logo-badge"><span>FINNET</span><span>MEDIA</span></div>
+  <h2 class="section-title green">HOW DO WE STACK UP?</h2>
+  <div class="stack-grid">
+    <div class="stack-item">
+      <div class="num">01</div>
+      <div class="icon">📢</div>
+      <p class="body-text">Finnet's roots lie in influencer marketing, so we deeply understand the creator economy objectively better than our peers, treating content as leverage, not just hygiene or noise.</p>
+    </div>
+    <div class="stack-item">
+      <div class="num">02</div>
+      <div class="icon">📈</div>
+      <p class="body-text">That perspective shows up in our strategic thinking about formats, platforms, and creators ...<br><br><span class="highlight">Our goal is always to leverage content to drive outcomes across the experience funnel - from reach and discovery, to lead-gen & long-term trust.</span></p>
+    </div>
+    <div class="stack-item">
+      <div class="num">03</div>
+      <div class="icon">👥</div>
+      <p class="body-text">The case studies in this deck include both our BAU (organic) and campaign-led project work.<br><br>It showcases how we use content as a structured arsenal to build enduring brand images, genuine communities, and real business impact.</p>
+    </div>
+  </div>
+  <div class="slide-num">05 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 6: BRAND SOLUTIONS ==================== -->
+<div class="slide slide-solutions warped">
+  <div class="logo-badge"><span>FINNET</span><span>MEDIA</span></div>
+  <h2 class="section-title green">OUR BRAND SOLUTIONS</h2>
+  <div class="solutions-grid">
+    <div class="solution-item"><div class="solution-icon c-pink">📱</div><div class="solution-label">Social Media<br>Management<br>(End-to-End)</div></div>
+    <div class="solution-item"><div class="solution-icon c-orange">🌟</div><div class="solution-label">Creative-led<br>Influencer<br>Campaigns</div></div>
+    <div class="solution-item"><div class="solution-icon c-blue">🎬</div><div class="solution-label">Short-form<br>Video (Reels)<br>Production</div></div>
+    <div class="solution-item"><div class="solution-icon c-green">▶</div><div class="solution-label">Long-form<br>Video (YouTube)<br>Production</div></div>
+    <div class="solution-item"><div class="solution-icon c-purple">🎨</div><div class="solution-label">Creative Branded<br>IPs/Series/<br>Content/DVCs</div></div>
+    <div class="solution-item"><div class="solution-icon c-blue">👥</div><div class="solution-label">Brand-owned<br>Community<br>Page Building</div></div>
+    <div class="solution-item"><div class="solution-icon c-purple">📊</div><div class="solution-label">Corporate<br>Communications<br>& Brand Strategy</div></div>
+    <div class="solution-item"><div class="solution-icon c-green">🎙️</div><div class="solution-label">Branded PODCASTS<br>& Ad Film Production<br>(End-to-End)</div></div>
+    <div class="solution-item"><div class="solution-icon c-pink">📺</div><div class="solution-label">Performance<br>Marketing<br>Creatives</div></div>
+    <div class="solution-item"><div class="solution-icon c-orange">🌐</div><div class="solution-label">SEO & Web<br>Development<br>(with partners)</div></div>
+  </div>
+  <div class="slide-num">06 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 7: IP PRODUCTIONS ==================== -->
+<div class="slide slide-ip warped">
+  <div class="logo-badge"><span>FINNET</span><span>MEDIA</span></div>
+  <h2 class="section-title green">RANGE OF IP PRODUCTIONS</h2>
+  <div class="ip-list">
+    <div class="ip-item">
+      <div class="ip-dot c-pink" style="background:var(--pink)">📋</div>
+      <div class="ip-text"><span class="label">Series: Educational Reel/Video Streams</span><br><span class="desc">with Skits, Conversational or Face-to-Camera approaches</span></div>
+    </div>
+    <div class="ip-item">
+      <div class="ip-dot" style="background:var(--orange)">⭐</div>
+      <div class="ip-text"><span class="label">UGC: Leveraging Creators with reach</span><br><span class="desc">& following on socials as cast/faces for organically distributing our content</span></div>
+    </div>
+    <div class="ip-item">
+      <div class="ip-dot" style="background:var(--blue)">💬</div>
+      <div class="ip-text"><span class="label">Thematic Creative Campaigns:</span><br><span class="desc">Conveying a message/sale update innovatively with mass amplification by influencers</span></div>
+    </div>
+    <div class="ip-item">
+      <div class="ip-dot" style="background:var(--green)">🎭</div>
+      <div class="ip-text"><span class="label">Creating branded Shows</span><br><span class="desc">or seasonal campaigns with Creators as hosts or Star Cast (brand model)</span></div>
+    </div>
+  </div>
+  <div class="slide-num">07 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 8: KEY PARTNERS ==================== -->
+<div class="slide slide-partners warped">
+  <div class="logo-badge"><span>FINNET</span><span>MEDIA</span></div>
+  <h2 class="section-title green">OUR KEY PARTNERS</h2>
+  <div class="partners-grid">
+    <div class="partner-logo kotak">Kotak</div>
+    <div class="partner-logo hdfc">HDFC SKY</div>
+    <div class="partner-logo plum">Plum</div>
+    <div class="partner-logo qode">Qode</div>
+    <div class="partner-logo fyers">FYERS</div>
+    <div class="partner-logo icici">ICICI Prudential MF</div>
+    <div class="partner-logo varahe">Varahe Analytics</div>
+    <div class="partner-logo tata">TATA CAPITAL</div>
+    <div class="partner-logo cleartax">ClearTax</div>
+    <div class="partner-logo upgrad">upGrad</div>
+    <div class="partner-logo bbk">Biryani By Kilo</div>
+    <div class="partner-logo kkc">Krazy Kebab Co.</div>
+    <div class="partner-logo jupiter">Jupiter</div>
+    <div class="partner-logo niyo">Niyo</div>
+    <div class="partner-logo blank">Your brand's logo here 😉</div>
+  </div>
+  <div class="slide-num">08 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 9: EXCLUSIVE CREATORS ==================== -->
+<div class="slide slide-creators warped">
+  <div class="logo-badge"><span>FINNET</span><span>MEDIA</span></div>
+  <h2 class="section-title green">OUR EXCLUSIVE CREATORS</h2>
+  <div class="creators-visual">
+    <div class="creator-headshot">Creator 1</div>
+    <div class="creator-headshot">Creator 2</div>
+    <div class="creator-headshot">Creator 3</div>
+    <div class="creator-headshot">Creator 4</div>
+    <div class="creator-headshot">Creator 5</div>
+    <div class="creator-headshot">Creator 6</div>
+    <div class="creator-headshot">Creator 7</div>
+    <div class="creator-headshot">Creator 8</div>
+    <div class="creator-headshot">Creator 9</div>
+    <div class="creator-headshot">Creator 10</div>
+  </div>
+  <div class="creator-callout">Our impactful track record in Talent Management & Influencer Marketing makes us the go-to partner for brands looking to stay ahead in the creator economy.</div>
+  <div class="slide-num">09 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 10: SECTION DIVIDER — SOCIAL MEDIA ==================== -->
+<div class="slide slide-divider warped">
+  <div class="logo-badge"><span>FINNET</span><span>MEDIA</span></div>
+  <div>
+    <div class="divider-title">SOCIAL MEDIA<br><span class="accent">GROWTH HACKING</span></div>
+  </div>
+  <div class="deco-cross"></div>
+  <div class="deco-circle"></div>
+  <div class="slide-num">10 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 11: THE INDIAN INSIGHT ==================== -->
+<div class="slide slide-case warped">
+  <div class="logo-badge"><span>FINNET</span><span>MEDIA</span></div>
+  <div class="case-content">
+    <h2><span class="green">15,000 SUBSCRIBERS</span><br>IN JUST 6 MONTHS!</h2>
+    <p class="body-text">Our client is a political consulting firm. They were frustrated by the lack of deep, India-first geopolitical content online.</p>
+    <p class="body-text">They wanted us to build a new YouTube channel from scratch with a sharp focus on decoding geopolitical stories with a Bharat-first lens.</p>
+    <p class="body-text">In 6 months, we achieved <strong class="green">1.9M+ views</strong> and <strong class="green">15,000 subscribers</strong>, making it one of the top-ranking new channels in the space.</p>
+    <div class="what-worked">
+      <h4>What worked:</h4>
+      <ul>
+        <li>12–15 min videos: Focused, fluff-free, punchy delivery</li>
+        <li>AI-Gen Shorts: Instant news reaction via AI avatar</li>
+        <li>Controversial themes drove comments & virality</li>
+      </ul>
+    </div>
+  </div>
+  <div class="case-visual">
+    <div class="case-mockup">[ The Indian Insight — YouTube Channel Screenshot ]</div>
+  </div>
+  <div class="slide-num">11 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 12: ANALYTICS ==================== -->
+<div class="slide warped" style="padding: 60px 80px;">
+  <div class="logo-badge"><span>FINNET</span><span>MEDIA</span></div>
+  <div class="yt-row">
+    <div class="yt-thumb">
+      <div class="yt-play">▶</div>
+      239,000 views — BrahMos Video
+    </div>
+    <div class="yt-thumb" style="background:#fff; color:#000; border:none;">
+      <div style="text-align:left; width:100%;">
+        <div style="font-weight:700; font-size:16px; margin-bottom:12px;">Channel Analytics</div>
+        <div class="analytics-row">
+          <div class="analytics-metric"><div class="val">1.9M</div><div class="lbl">Views</div></div>
+          <div class="analytics-metric"><div class="val">156.6K</div><div class="lbl">Watch time (hrs)</div></div>
+          <div class="analytics-metric"><div class="val">+15.6K</div><div class="lbl">Subscribers</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="yt-row mt-24">
+    <div class="yt-thumb">
+      <div class="yt-play">▶</div>
+      535,000 views — UPI vs Visa/Mastercard
+    </div>
+    <div class="yt-thumb" style="height:180px;">
+      <div style="text-align:center;">
+        <div style="font-size:48px; margin-bottom:8px;">📊</div>
+        <div style="font-size:13px; color:#888;">Views growth chart<br>Jul 2025 — Jan 2026</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">12 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 14: HDFC SKY ==================== -->
+<div class="slide slide-case warped">
+  <div class="logo-badge"><span>FINNET</span><span>MEDIA</span></div>
+  <div class="case-content">
+    <h2><span class="green">RAPID CONTENT</span><br><span class="green">ENGINE FOR SKY</span></h2>
+    <p class="body-text">HDFC SKY, the investing app by HDFC Securities, needed to create high-quality social content rapidly that promoted its features creatively & also banked on social trends.</p>
+    <p class="body-text">Since the last 2 years, our team has pushed the limits on the brand's social handles, ideating & producing Reels, carousels, long-form F2C videos, podcasts & other AI-gen innovative formats, turning a small retainer a/c. into a <strong class="green">1.5CR+ revenue mandate</strong>.</p>
+    <p class="body-text">We scaled from <strong class="green">20,000 to 45,000 followers</strong>, and our organic Reels were used on Performance, <strong class="green">reducing CAC by >25%</strong>.</p>
+  </div>
+  <div class="case-visual">
+    <div class="case-mockup">[ HDFC SKY Instagram Profile — @hdfcsky — 45K followers ]</div>
+  </div>
+  <div class="slide-num">14 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 17: CONTENT FORMATS ==================== -->
+<div class="slide warped" style="padding: 48px 60px;">
+  <div class="logo-badge"><span>FINNET</span><span>MEDIA</span></div>
+  <p class="body-text" style="max-width:320px;">An unmatched range of content formats & types deployed over the last 2 years...</p>
+  <div class="format-grid">
+    <div class="format-item"><div class="format-phone">Product Demo</div><div class="format-label">PRODUCT</div></div>
+    <div class="format-item"><div class="format-phone">Meme Content</div><div class="format-label">MEMES</div></div>
+    <div class="format-item"><div class="format-phone">Trend Video</div><div class="format-label">VIRAL TRENDS</div></div>
+    <div class="format-item"><div class="format-phone">Street Interview</div><div class="format-label">VOX POP</div></div>
+    <div class="format-item"><div class="format-phone">News Update</div><div class="format-label">TOPICAL NEWS</div></div>
+    <div class="format-item"><div class="format-phone">Market Data</div><div class="format-label">MARKET UPDATES</div></div>
+    <div class="format-item"><div class="format-phone">Festival Spl.</div><div class="format-label">FESTIVALS</div></div>
+    <div class="format-item"><div class="format-phone">Major Event</div><div class="format-label">MAJOR EVENTS</div></div>
+    <div class="format-item"><div class="format-phone">Podcast Clip</div><div class="format-label">PODCAST CLIPS</div></div>
+    <div class="format-item"><div class="format-phone">Pop Culture</div><div class="format-label">POP CULTURE</div></div>
+    <div class="format-item"><div class="format-phone">AI Avatar</div><div class="format-label">AI AVATAR</div></div>
+    <div class="format-item"><div class="format-phone">Hero Creative</div><div class="format-label">CREATIVE HERO AD</div></div>
+  </div>
+  <div class="slide-num">17 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 20: FYERS / STACKED ==================== -->
+<div class="slide slide-case warped">
+  <div class="logo-badge"><span>FINNET</span><span>MEDIA</span></div>
+  <div class="case-content">
+    <h2><span class="green">GEN-Z COMMUNITY</span><br><span class="green">BUILDING FOR FYERS</span></h2>
+    <p class="body-text">Our client, FYERS, is the underdog in the investing app space, and they wanted to capture distribution of Gen-Z consumers who would become potential consumers soon.</p>
+    <p class="body-text">We built them a digital-first brand from scratch <strong class="yellow">"STACKED"</strong> aimed at showing Gen-Zs that they don't have to sacrifice their lifestyle & aspirations to become money-savvy.</p>
+    <p class="body-text">In just <strong class="green">2 months</strong>, we achieved <strong class="green">100k cumulative views</strong> on YouTube and tens of thousands of views on Instagram.</p>
+  </div>
+  <div class="case-visual">
+    <div class="case-mockup">[ Stacked by FYERS — @stackedbyfyers Instagram Grid ]</div>
+  </div>
+  <div class="slide-num">20 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 23: BBK ==================== -->
+<div class="slide slide-case warped">
+  <div class="logo-badge"><span>FINNET</span><span>MEDIA</span></div>
+  <div class="case-content">
+    <h2><span class="green">ENTERTAINING FUN</span><br><span class="orange">FOR BIRYANI BY KILO</span></h2>
+    <p class="body-text">We took on socials the F&B brand, Biryani By Kilo (BBK) and their sister company Crazy Kebab Co (CKC) based in Bengaluru.</p>
+    <p class="body-text">We took the <strong>No-Brand, All-Fun Approach</strong> on social media.</p>
+    <p class="body-text">🎭 Mindless, meme-worthy, scroll-stoppable reels (brainrot max)</p>
+    <p class="body-text">⏳ Giving the brand short-term visibility through virality but also long-term value with followers</p>
+  </div>
+  <div class="case-visual">
+    <div style="display:flex; gap:12px;">
+      <div class="phone-mock" style="width:130px; height:240px;">
+        <div class="phone-stats">Reach: 36,750<br>Views: 59,875</div>
+        Morning staff
+      </div>
+      <div class="phone-mock" style="width:130px; height:240px;">
+        <div class="phone-stats">Reach: 36,750<br>Views: 51,895</div>
+        Hookstep Challenge
+      </div>
+      <div class="phone-mock" style="width:130px; height:240px;">
+        <div class="phone-stats">Reach: 13,057<br>Views: 18,500</div>
+        Cricket POV
+      </div>
+      <div class="phone-mock" style="width:130px; height:240px;">
+        <div class="phone-stats">Reach: 8,600<br>Views: 11,052</div>
+        Food Review
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">23 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 24: QODE ==================== -->
+<div class="slide slide-case warped">
+  <div class="logo-badge"><span>FINNET</span><span>MEDIA</span></div>
+  <div class="case-content">
+    <h2><span class="green">BUILDING UP A SMALL</span><br><span class="orange">BRAND FROM SCRATCH</span></h2>
+    <p class="body-text">Qode is India's top-ranked PMF (Portfolio Management Firm), specialising in quant investing for HNIs with portfolios >₹50L.</p>
+    <p class="body-text">They had no social media presence when starting out & felt the need to build distribution through content as they expanded.</p>
+    <p class="body-text">We deployed podcasts, standalone Reels optimised for performance ads, informative carousels on LinkedIn, and monthly newsletters.</p>
+    <p class="body-text">Our content has enabled the brand to stay not just relevant but the <strong class="green">top choice for their investors as thought leaders</strong> in the space.</p>
+  </div>
+  <div class="case-visual">
+    <div class="case-mockup">[ Qode YouTube Channel — @QodeAdvisors — 311 subscribers ]</div>
+    <div class="carousel-row" style="margin-top:16px;">
+      <div class="carousel-card" style="width:140px; height:140px; font-size:12px;">The Ultimate Risk Management Rulebook</div>
+      <div class="carousel-card" style="width:140px; height:140px; font-size:12px;">The Next $10 Trillion in Market Cap</div>
+      <div class="carousel-card" style="width:140px; height:140px; font-size:12px;">A Diversified Portfolio Protects You</div>
+    </div>
+  </div>
+  <div class="slide-num">24 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 27: SECTION DIVIDER — CAMPAIGNS ==================== -->
+<div class="slide slide-divider warped">
+  <div class="logo-badge"><span>FINNET</span><span>MEDIA</span></div>
+  <div>
+    <div class="divider-title">
+      <span class="multi"><span>C</span><span>R</span><span>E</span><span>A</span><span>T</span>IVE</span> BRAND<br>CAMPAIGNS
+    </div>
+  </div>
+  <div class="deco-cross"></div>
+  <div class="deco-circle"></div>
+  <div class="slide-num">27 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 28: KOTAK SCAM KA SIREN ==================== -->
+<div class="slide slide-case warped">
+  <div class="logo-badge"><span>FINNET</span><span>MEDIA</span></div>
+  <div class="case-content">
+    <h2>FOR <span class="red">KOTAK</span> 811</h2>
+    <p class="body-text" style="font-size:22px; font-weight:700; color:var(--red); margin-bottom:16px;">SCAM KA SIREN 🚨</p>
+    <p class="body-text">"Scam Ka Siren" is an audio-visual trigger that alerts people to suspicious situations.</p>
+    <p class="body-text">The campaign involved collaboration with prominent Indian creators across finance, lifestyle, and comedy to effectively reach diverse communities in relatable voices.</p>
+  </div>
+  <div class="case-visual">
+    <div class="case-mockup" style="height:420px;">[ Scam Ka Siren — Creator Collage with 9 creators ]</div>
+  </div>
+  <div class="slide-num">28 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 29: KOTAK IMPACT ==================== -->
+<div class="slide slide-impact warped">
+  <div class="logo-badge"><span>FINNET</span><span>MEDIA</span></div>
+  <div class="impact-visual">
+    <div class="impact-phone">Scam Ka Siren Reels</div>
+    <div style="background:#fff; border-radius:12px; padding:20px; color:#000; width:200px; height:360px; display:flex; flex-direction:column; justify-content:center;">
+      <div style="font-weight:700; font-size:14px; margin-bottom:8px;">Trending</div>
+      <div style="font-size:12px; color:#666; margin-bottom:4px;">1 · #WorldHealthDay</div>
+      <div style="font-size:12px; color:#666; margin-bottom:4px;">2 · #StockMarketIndia</div>
+      <div style="font-size:12px; font-weight:700; color:red; border:2px solid red; padding:4px 8px; border-radius:20px; display:inline-block;">3 · #ScamKaSiren</div>
+    </div>
+  </div>
+  <div class="impact-stats">
+    <h2 class="section-title" style="font-size:52px;"><span class="yellow">THE IMPACT</span><br><span class="green">WE MADE</span></h2>
+    <div class="impact-stat"><div class="value white" style="font-size:52px;">2.05 Billion+</div><div class="desc green">Total Views (across 9 creators)</div></div>
+    <div class="impact-stat"><div class="value white" style="font-size:52px;">3.99 Million+</div><div class="desc green">Total Engagement (across 9 creators)</div></div>
+    <div class="impact-stat"><div class="value white" style="font-size:52px;">#3 Trending</div><div class="desc yellow">Twitter (The Viral Moment)</div></div>
+  </div>
+  <div class="slide-num">29 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 30: HOW FINNET SMASHED IT ==================== -->
+<div class="slide slide-case warped">
+  <div class="logo-badge"><span>FINNET</span><span>MEDIA</span></div>
+  <div class="case-content">
+    <h2>HOW FINNET<br>MEDIA <span class="green">SMASHED</span><br>THE CAMPAIGN</h2>
+    <div class="numbered-list">
+      <div class="numbered-item"><div class="num">01</div><div class="text">Strategic pairing of influencers with relevant scam themes</div></div>
+      <div class="numbered-item"><div class="num">02</div><div class="text">Consistent 3-part reel for recognizability and scalability</div></div>
+      <div class="numbered-item"><div class="num">03</div><div class="text">Messaging felt natural within influencer content</div></div>
+      <div class="numbered-item"><div class="num">04</div><div class="text">Uniform format allowed broad, consistent brand messaging</div></div>
+      <div class="numbered-item"><div class="num">05</div><div class="text">Memorable and easy-to-understand call to action</div></div>
+    </div>
+  </div>
+  <div class="case-visual">
+    <div class="case-mockup" style="height:420px;">[ Campaign reel + 9 Scam Ka Siren thumbnail grid ]</div>
+  </div>
+  <div class="slide-num">30 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 31: PLUM ==================== -->
+<div class="slide slide-case warped">
+  <div class="logo-badge"><span>FINNET</span><span>MEDIA</span></div>
+  <div class="case-content">
+    <h2>YEAR-END BUZZ<br><span class="purple">FOR PLUM</span></h2>
+    <p class="body-text">Plum came to us with a simple brief: make us look fun, exciting & relevant to Gen-Zs.</p>
+    <p class="body-text">From AI videos to drama skits, fun Reels talking about their sales, to memes — we went all out to celebrate their December sale.</p>
+    <p class="body-text">We activated dozens of influencers across lifestyle categories with one unified core creative message of <strong class="purple">"#10MnBrightFaces"</strong> ensuring both brand consistency & organic virality.</p>
+  </div>
+  <div class="case-visual">
+    <div style="display:flex; gap:12px;">
+      <div class="phone-mock" style="width:160px; height:280px;">Plum Office Reel</div>
+      <div class="phone-mock" style="width:160px; height:280px;">Chemistry with Heart</div>
+    </div>
+  </div>
+  <div class="slide-num">31 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 34: ICICI MFs ==================== -->
+<div class="slide slide-case warped">
+  <div class="logo-badge"><span>FINNET</span><span>MEDIA</span></div>
+  <div class="case-content">
+    <h2>DRAMA SERIES<br><span class="orange">FOR ICICI MFs</span></h2>
+    <p class="body-text">ICICI Prudential Mutual Funds wanted to target young kids & their parents, to educate them about SIPs early on.</p>
+    <p class="body-text">So we created a fun, episodic micro-drama series following two brothers navigating life while learning about MFs — all from a child's POV.</p>
+    <div class="stats-row mt-24">
+      <div class="stat"><div class="value green">408.3M+</div><div class="label">Reach Impact</div></div>
+      <div class="stat"><div class="value purple">224.3K+</div><div class="label">Engagement Impact</div></div>
+    </div>
+  </div>
+  <div class="case-visual">
+    <div class="case-mockup" style="height:420px;">[ Mutual Funds Ka ABC — Drama Series Poster + Phone Mockups ]</div>
+  </div>
+  <div class="slide-num">34 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 36: CLEARTAX ==================== -->
+<div class="slide slide-case warped">
+  <div class="logo-badge"><span>FINNET</span><span>MEDIA</span></div>
+  <div class="case-content">
+    <h2>FILING CAMPAIGN<br><span class="yellow">FOR CLEARTAX</span></h2>
+    <p class="body-text">We drove ITR self-filing adoption and brand awareness among tech-savvy users through a coupon-led campaign with 26 finance creators.</p>
+    <div class="stats-row mt-24" style="flex-wrap:wrap;">
+      <div class="stat"><div class="value green">14M+</div><div class="label">Total Views</div></div>
+      <div class="stat"><div class="value yellow">25%</div><div class="label">Engagement Rate</div></div>
+      <div class="stat"><div class="value green">600K+</div><div class="label">Total Likes</div></div>
+      <div class="stat"><div class="value yellow">172K+</div><div class="label">Total Shares</div></div>
+    </div>
+  </div>
+  <div class="case-visual">
+    <div style="display:flex; gap:12px;">
+      <div class="phone-mock" style="width:130px; height:240px;">
+        <div class="phone-stats" style="background:var(--yellow);">1.3M+ Views<br>30K+ Likes</div>
+        Finance Creator 1
+      </div>
+      <div class="phone-mock" style="width:130px; height:240px;">
+        <div class="phone-stats" style="background:var(--yellow);">3M+ Views<br>163K+ Likes</div>
+        Finance Creator 2
+      </div>
+      <div class="phone-mock" style="width:130px; height:240px;">
+        <div class="phone-stats" style="background:var(--yellow);">1.3M+ Views<br>30K+ Likes</div>
+        Finance Creator 3
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">36 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 37: TATA CAPITAL ==================== -->
+<div class="slide slide-case warped">
+  <div class="logo-badge"><span>FINNET</span><span>MEDIA</span></div>
+  <div class="case-content">
+    <h2>PERFORMANCE ADS<br><span class="cyan">FOR TATA CAPITAL</span></h2>
+    <p class="body-text">TATA Capital Team approached us to produce sets of creative videos for their Meta performance ads, focusing on financial literacy.</p>
+    <p class="body-text">We partnered with rising creators to conceptualize, shoot & deliver UGC ads that blended fun & drama with learning & practical takeaways.</p>
+    <p class="body-text">These videos helped the brand <strong class="green">reduce CAC & build strong brand messaging</strong> with the TG.</p>
+  </div>
+  <div class="case-visual">
+    <div style="display:flex; gap:12px;">
+      <div class="phone-mock" style="width:130px; height:240px;">UGC Ad 1</div>
+      <div class="phone-mock" style="width:130px; height:240px;">UGC Ad 2</div>
+      <div class="phone-mock" style="width:130px; height:240px;">UGC Ad 3</div>
+    </div>
+  </div>
+  <div class="slide-num">37 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 38: SECTION DIVIDER — HOW WE WORK ==================== -->
+<div class="slide slide-divider warped">
+  <div class="logo-badge"><span>FINNET</span><span>MEDIA</span></div>
+  <div>
+    <div class="divider-title">HOW WE MAKE<br><span class="accent">MAGIC HAPPEN!</span></div>
+  </div>
+  <div class="deco-cross"></div>
+  <div class="deco-circle"></div>
+  <div class="slide-num">38 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 39: TEAM STRUCTURE ==================== -->
+<div class="slide slide-team warped">
+  <div class="logo-badge"><span>FINNET</span><span>MEDIA</span></div>
+  <h2 class="section-title white">DEDICATED TEAM STRUCTURE</h2>
+  <div class="team-org">
+    <div class="team-box brand">Leadership/CXOs/<br>Partners for direction<br>& priority setting</div>
+    <div class="team-box brand">Your Brand's SPOC<br>(for daily coordination)</div>
+    <div class="team-box internal" style="border-color:var(--green);">Dedicated SPOC (100% time)<br>Creative Strategist for your<br>Project/Campaign/Account</div>
+    <div class="team-box internal">Graphic Designer<br>(dedicated for brand)</div>
+    <div class="team-box internal">Senior Project/Account Mgr<br>(50% time) — strategy</div>
+    <div class="team-box internal">Video Editors<br>(dedicated for brand)</div>
+    <div class="team-box brand">Sales/Product Teams<br>for content reference<br>& data/info</div>
+  </div>
+  <div class="slide-num">39 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 40: PROCESS ==================== -->
+<div class="slide slide-process warped">
+  <div class="logo-badge"><span>FINNET</span><span>MEDIA</span></div>
+  <h2 class="section-title green">OUR SEAMLESS PROCESS</h2>
+  <div class="process-grid">
+    <div class="process-step">
+      <div class="step-num">Step 1</div>
+      <h4>Deeply understand product, brand & audience</h4>
+      <p>Our DEDICATED ACCOUNT MANAGER will spend 2-3 days solely with you, understanding the nuances of the business, product & clientele.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">Step 2</div>
+      <h4>Gather research sources for content</h4>
+      <p>We'll share ideas on what content to cover, read your team's ideas, and build a bank of topics.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">Step 3</div>
+      <h4>Lock the month's content calendar with you</h4>
+      <p>After research & understanding priorities, we'll propose a monthly plan and lock pieces upon your approval.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">Step 4</div>
+      <h4>Produce content in a weekly batch sprint</h4>
+      <p>Every week, we'll hit deliverables targets, batch-producing content for your approval, comments or edits.</p>
+    </div>
+  </div>
+  <div class="process-row-2">
+    <div class="process-step">
+      <div class="step-num">Step 5</div>
+      <h4>Get feedback, edit & publish on platforms</h4>
+      <p>After feedback, we make changes & schedule content. Ad-hoc content for breaking news follows a 1-2 day TAT.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">Step 6</div>
+      <h4>See performance, compile report & pivot</h4>
+      <p>Monthly performance monitoring, reports, user insights from social channels, and strategic pivots based on learnings.</p>
+    </div>
+  </div>
+  <div class="slide-num">40 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 41: SUMMING UP ==================== -->
+<div class="slide slide-summary warped">
+  <div class="logo-badge"><span>FINNET</span><span>MEDIA</span></div>
+  <div>
+    <h2 class="section-title white">SUMMING UP OUR IMPACT</h2>
+    <p class="body-text mt-16">Since our inception, Finnet Media has become a trusted partner agency for brands across industries, especially in the BFSI Sector. We have together launched impactful campaigns, built branded IPs & driven tangible results.</p>
+    <div class="summary-stats">
+      <div class="summary-stat"><div class="value">350+</div><div class="label">Brand Partnerships</div></div>
+      <div class="summary-stat"><div class="value">1500+</div><div class="label">Creators Empowered</div></div>
+      <div class="summary-stat"><div class="value">2B+</div><div class="label">Engagements Generated</div></div>
+    </div>
+  </div>
+  <div style="display:flex; align-items:center; justify-content:center;">
+    <div style="width:220px; height:400px; background:#1a1a1a; border-radius:24px; border:2px solid #333; display:flex; align-items:center; justify-content:center; color:#555; font-size:13px; text-align:center; padding:20px;">
+      [ @finnetmedia<br>Instagram Profile<br>19K followers ]
+    </div>
+  </div>
+  <div class="slide-num">41 / 42</div>
+</div>
+
+<!-- ==================== SLIDE 42: CTA / CLOSING ==================== -->
+<div class="slide slide-cta warped">
+  <div class="cta-logo"><span>FINNET</span><span>MEDIA</span></div>
+  <div class="cta-tagline">
+    EMPOWERING <span class="orange">CREATORS</span>,
+    ENABLING <span class="purple">BRANDS</span>.
+  </div>
+  <div class="cta-title">SHALL WE GET STARTED?</div>
+  <div class="cta-contact">
+    Contact us at: manik@finnetmedia.com / +91 99675 72360<br>
+    Visit: www.finnetmedia.com<br>
+    Follow: www.instagram.com/finnetmedia
+  </div>
+  <div class="slide-num">42 / 42</div>
+</div>
+
+</body>
+</html>
